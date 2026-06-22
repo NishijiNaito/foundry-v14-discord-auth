@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "clientId": "YOUR_DISCORD_APPLICATION_CLIENT_ID",
+  "clientSecret": "YOUR_DISCORD_APPLICATION_CLIENT_SECRET",
+  "redirectUri": "http://localhost:30000/discord/callback",
+  "prompt": "none",
+  "joinButton": true,
+  "joinButtonLabel": "Sign in with Discord",
+  "hideDefaultLogin": false,
+  "autoMatchByName": false,
+  "mappings": [
+    {
+      "discordId": "123456789012345678",
+      "userId": "abcDEF1234567890",
+      "note": "Alice -> matched by Discord ID, target Foundry user _id"
+    },
+    {
+      "discordId": "987654321098765432",
+      "userId": "Bob",
+      "note": "Bob -> matched by Discord ID, target Foundry user name"
+    },
+    {
+      "discordUsername": "charlie",
+      "userId": "Charlie",
+      "note": "Charlie -> matched by Discord username"
+    },
+    {
+      "discordUsername": "dave",
+      "note": "Dave -> no userId: Discord username is compared to Foundry user name"
+    }
+  ]
+}

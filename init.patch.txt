@@ -1,0 +1,19 @@
+Discord Login Provider — core patch for resources/app/dist/init.mjs
+====================================================================
+
+Re-apply this after every Foundry update (init.mjs is overwritten on update).
+
+FIND this exact text inside dist/init.mjs:
+-------------------------------------------------------------------
+d.needsSignature||await launchDefaultWorld(p);try{await c.listen()}
+-------------------------------------------------------------------
+
+REPLACE it with (one line — inserts the provider before the server starts listening):
+-------------------------------------------------------------------
+d.needsSignature||await launchDefaultWorld(p);try{await(await import("../discord-auth/index.mjs")).default(c)}catch(e){n.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await c.listen()}
+-------------------------------------------------------------------
+
+Notes:
+- `c` is the Express instance, `n` is the logger — both already in scope here.
+- The import path "../discord-auth/index.mjs" is relative to dist/init.mjs and
+  resolves to resources/app/discord-auth/index.mjs.
