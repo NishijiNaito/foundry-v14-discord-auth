@@ -10,10 +10,10 @@ d.needsSignature||await launchDefaultWorld(p);try{await c.listen()}
 
 REPLACE it with (one line — inserts the provider before the server starts listening):
 -------------------------------------------------------------------
-d.needsSignature||await launchDefaultWorld(p);try{await(await import("../discord-auth/index.mjs")).default(c)}catch(e){n.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await c.listen()}
+d.needsSignature||await launchDefaultWorld(p);try{await(await import("../foundry-v14-discord-auth/index.mjs")).default(c)}catch(e){n.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await c.listen()}
 -------------------------------------------------------------------
 
 Notes:
 - `c` is the Express instance, `n` is the logger — both already in scope here.
-- The import path "../discord-auth/index.mjs" is relative to dist/init.mjs and
-  resolves to resources/app/discord-auth/index.mjs.
+- The import path "../foundry-v14-discord-auth/index.mjs" is relative to dist/init.mjs and
+  resolves to resources/app/foundry-v14-discord-auth/index.mjs.

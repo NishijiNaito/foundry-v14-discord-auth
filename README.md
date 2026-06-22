@@ -34,7 +34,7 @@
 
 ```
 resources/app/
-├── discord-auth/            ← โฟลเดอร์นี้ (วาง/ทับใหม่ได้ทุกครั้งที่อัปเดต)
+├── foundry-v14-discord-auth/  ← โฟลเดอร์นี้ (วาง/ทับใหม่ได้ทุกครั้งที่อัปเดต)
 │   ├── index.mjs            ← entry point: โหลด config + ผูก routes
 │   ├── config.mjs           ← constants + ตัวโหลดไฟล์ config
 │   ├── provider.mjs         ← OAuth2 flow + การจับคู่ Foundry user
@@ -86,7 +86,7 @@ resources/app/
 
 | โฟลเดอร์ | คืออะไร | ใช้ทำอะไร |
 |----------|---------|-----------|
-| **โฟลเดอร์โปรแกรม** มี `resources\app` | ที่ติดตั้งตัว Foundry | วางโฟลเดอร์ `discord-auth` + แก้ `dist\init.mjs` |
+| **โฟลเดอร์โปรแกรม** มี `resources\app` | ที่ติดตั้งตัว Foundry | วางโฟลเดอร์ `foundry-v14-discord-auth` + แก้ `dist\init.mjs` |
 | **User Data** มี `Config` | ข้อมูลผู้ใช้ (โลก, โมดูล, ค่าตั้งค่า) | เก็บ `discord-auth.json` |
 
 **หาโฟลเดอร์โปรแกรม (`resources\app`):**
@@ -117,7 +117,7 @@ C:\Program Files\Foundry Virtual Tabletop\resources\app\
 
 ```powershell
 $app = "C:\Program Files\Foundry Virtual Tabletop\resources\app"
-Copy-Item -Recurse -Force ".\discord-auth" "$app\"   # วางโฟลเดอร์เข้า resources\app
+Copy-Item -Recurse -Force ".\foundry-v14-discord-auth" "$app\"   # วางโฟลเดอร์เข้า resources\app
 explorer "$env:LOCALAPPDATA\FoundryVTT\Config"         # เปิดโฟลเดอร์ Config
 ```
 
@@ -139,7 +139,7 @@ explorer "$env:LOCALAPPDATA\FoundryVTT\Config"         # เปิดโฟล�
 
 ### 2) สร้างและแก้ไฟล์ config
 
-วางโฟลเดอร์ `discord-auth` นี้ไว้ใน `resources/app/` แล้ว **เริ่ม Foundry หนึ่งครั้ง**
+วางโฟลเดอร์ `foundry-v14-discord-auth` นี้ไว้ใน `resources/app/` แล้ว **เริ่ม Foundry หนึ่งครั้ง**
 โมดูลจะสร้างไฟล์ template ให้อัตโนมัติที่:
 
 ```
@@ -182,7 +182,7 @@ d.needsSignature||await launchDefaultWorld(p);try{await c.listen()}
 แล้วแทรกการเรียกโมดูลคั่นตรงกลาง ให้กลายเป็น:
 
 ```js
-d.needsSignature||await launchDefaultWorld(p);try{await(await import("../discord-auth/index.mjs")).default(c)}catch(e){n.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await c.listen()}
+d.needsSignature||await launchDefaultWorld(p);try{await(await import("../foundry-v14-discord-auth/index.mjs")).default(c)}catch(e){n.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await c.listen()}
 ```
 
 > เวลาอัปเดต Foundry แล้ว `init.mjs` ถูกเขียนทับ ให้กลับมาแทรกบรรทัดนี้อีกครั้ง
