@@ -67,7 +67,7 @@ function buildJoinButtonScript(loginPath, cfg = {}) {
   var LOGO='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.79 19.79 0 0 0 15.432 3c-.21.375-.45.88-.617 1.27a18.27 18.27 0 0 0-5.487 0C9.16 3.88 8.92 3.375 8.71 3a19.79 19.79 0 0 0-4.885 1.37C.992 8.842.27 13.2.5 17.49a19.95 19.95 0 0 0 6.063 3.058c.49-.67.927-1.382 1.302-2.13-.71-.267-1.39-.597-2.05-.984.172-.127.34-.26.502-.394a14.2 14.2 0 0 0 12.166 0c.164.137.332.27.502.394-.66.388-1.34.717-2.05.985.375.747.812 1.46 1.302 2.129a19.9 19.9 0 0 0 6.063-3.058c.27-4.964-.875-9.286-3.99-13.12ZM8.02 14.88c-1.183 0-2.157-1.085-2.157-2.42s.955-2.42 2.157-2.42c1.21 0 2.176 1.095 2.157 2.42 0 1.335-.955 2.42-2.157 2.42Zm7.96 0c-1.183 0-2.157-1.085-2.157-2.42s.955-2.42 2.157-2.42c1.21 0 2.176 1.095 2.157 2.42 0 1.335-.946 2.42-2.157 2.42Z"/></svg>';
   function build(){
     if(document.getElementById("discord-login-area")) return true;
-    var sel=document.querySelector('select[name="userid"]');
+    var sel=document.querySelector('form[name="join"] select[name="userId"], select[name="userId"], select[name="userid"]');
     if(!sel) return false;
     var form=sel.closest("form");
     if(!form) return false;

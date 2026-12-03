@@ -176,16 +176,17 @@ explorer "$env:LOCALAPPDATA\FoundryVTT\Config"         # เปิดโฟล�
 แก้ไฟล์ `resources/app/dist/init.mjs` — ค้นหาข้อความ:
 
 ```js
-d.needsSignature||await launchDefaultWorld(p);try{await c.listen()}
+d.needsSignature||await launchDefaultWorld(u);try{await p.listen()}
 ```
 
 แล้วแทรกการเรียกโมดูลคั่นตรงกลาง ให้กลายเป็น:
 
 ```js
-d.needsSignature||await launchDefaultWorld(p);try{await(await import("../foundry-v14-discord-auth/index.mjs")).default(c)}catch(e){n.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await c.listen()}
+d.needsSignature||await launchDefaultWorld(u);try{await(await import("../foundry-v14-discord-auth/index.mjs")).default(p)}catch(e){i.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await p.listen()}
 ```
 
-> เวลาอัปเดต Foundry แล้ว `init.mjs` ถูกเขียนทับ ให้กลับมาแทรกบรรทัดนี้อีกครั้ง
+> ข้อความข้างต้นตรวจสอบกับ Foundry v14 Build 371 (ชื่อตัวแปรใน `init.mjs` ที่ถูกย่อไว้เปลี่ยนไปตาม build: Express `p`, logger `i`, ส่วน build เก่าใช้ `c` และ `n`)
+> เวลาอัปเดต Foundry แล้ว `init.mjs` ถูกเขียนทับ ให้กลับมาแทรกบรรทัดนี้อีกครั้ง และตรวจชื่อตัวแปรให้ตรงกับ build ใหม่
 
 ### 4) รีสตาร์ทแล้วทดสอบ
 

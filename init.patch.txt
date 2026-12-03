@@ -1,19 +1,28 @@
 Discord Login Provider — core patch for resources/app/dist/init.mjs
 ====================================================================
 
+Verified against Foundry VTT v14 Stable build 371.
 Re-apply this after every Foundry update (init.mjs is overwritten on update).
+init.mjs is minified: variable names change between builds, so re-check the
+FIND text and the variable names (see Notes) after each update.
 
-FIND this exact text inside dist/init.mjs:
+FIND this exact text inside dist/init.mjs (build 371):
 -------------------------------------------------------------------
-d.needsSignature||await launchDefaultWorld(p);try{await c.listen()}
+d.needsSignature||await launchDefaultWorld(u);try{await p.listen()}
 -------------------------------------------------------------------
 
 REPLACE it with (one line — inserts the provider before the server starts listening):
 -------------------------------------------------------------------
-d.needsSignature||await launchDefaultWorld(p);try{await(await import("../foundry-v14-discord-auth/index.mjs")).default(c)}catch(e){n.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await c.listen()}
+d.needsSignature||await launchDefaultWorld(u);try{await(await import("../foundry-v14-discord-auth/index.mjs")).default(p)}catch(e){i.error(`[discord-auth] init failed: ${e?.stack||e}`)}try{await p.listen()}
 -------------------------------------------------------------------
 
 Notes:
-- `c` is the Express instance, `n` is the logger — both already in scope here.
+- In build 371: `p` is the Express instance, `i` is the logger, `u` is the world
+  options arg. Both `p` and `i` are already in scope here.
+- Older builds used different names (Express `c`, logger `n`, arg `p`):
+      d.needsSignature||await launchDefaultWorld(p);try{await c.listen()}
+  If the FIND text is not found, locate `launchDefaultWorld(` followed by
+  `.listen()` in init.mjs and use that build's names for the Express instance
+  (the object whose .listen() is called) and the logger.
 - The import path "../foundry-v14-discord-auth/index.mjs" is relative to dist/init.mjs and
   resolves to resources/app/foundry-v14-discord-auth/index.mjs.
